@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
+import { nanoid } from 'nanoid';
 import { ArrowUp, ImagePlus, Loader2, Paperclip, Square, X, FileText } from 'lucide-react';
 import {
   imageToDataUrl,
@@ -61,13 +62,13 @@ export function Composer({ model, isStreaming, onSend, onStop }: ComposerProps) 
           const dataUrl = await imageToDataUrl(file);
           setImages((prev) => [
             ...prev,
-            { id: crypto.randomUUID(), dataUrl, name: file.name, size: file.size, mime: file.type },
+            { id: nanoid(), dataUrl, name: file.name, size: file.size, mime: file.type },
           ]);
         } catch (e) {
           setError((e as Error).message);
         }
       } else {
-        const id = crypto.randomUUID();
+        const id = nanoid();
         setFiles((prev) => [
           ...prev,
           { id, name: file.name, text: '', size: file.size, mime: file.type, loading: true },
