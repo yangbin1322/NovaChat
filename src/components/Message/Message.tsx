@@ -6,6 +6,7 @@ import type { ChatMessage } from '@/types';
 import { Markdown } from './Markdown';
 import { ImagePreview } from '@/components/ImagePreview/ImagePreview';
 import { formatBytes } from '@/utils/format';
+import { copyText } from '@/utils/clipboard';
 import { cn } from '@/utils/cn';
 
 interface MessageProps {
@@ -20,9 +21,10 @@ export function Message({ message, streaming, onRegenerate, onDelete }: MessageP
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
-    await navigator.clipboard.writeText(message.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    if (await copyText(message.content)) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    }
   };
 
   const imageAttachments =

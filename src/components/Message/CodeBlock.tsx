@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import hljs from 'highlight.js';
 import { Check, Copy } from 'lucide-react';
+import { copyText } from '@/utils/clipboard';
 
 interface CodeBlockProps {
   language: string;
@@ -28,12 +29,9 @@ export function CodeBlock({ language, code }: CodeBlockProps) {
   }, [code, language]);
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
+    if (await copyText(code)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-      /* ignore */
     }
   };
 
