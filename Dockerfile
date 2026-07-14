@@ -11,8 +11,9 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 # Cap the build's heap so `next build` doesn't get OOM-killed on small servers.
-# 1536MB works on a 2GB box (with swap); lower to 1024 if you only have ~1GB+swap.
-ENV NODE_OPTIONS=--max-old-space-size=1536
+# Tuned for a ~1GB RAM box relying on swap: keep the heap below RAM so V8 GCs
+# instead of ballooning, and let swap absorb the rest.
+ENV NODE_OPTIONS=--max-old-space-size=768
 RUN npm run build
 
 # ---- Runner ----
